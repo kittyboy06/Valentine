@@ -14,13 +14,7 @@ export default function App() {
   }
 
   const moveNoButton = () => {
-    // Generate random x and y coordinates within a reasonable range
-    // We want it to be erratic but stay somewhat visible or at least annoying
-    const x = Math.random() * 200 - 100 // -100 to 100
-    const y = Math.random() * 200 - 100 // -100 to 100
-    // Alternatively, we could just let it go anywhere in the viewport, but relative is easier to manage alongside the "Yes" button growth
-
-    // Let's try larger jumps as the count increases
+    const y = Math.random() * 200 - 100
     const multiplier = Math.min(noCount * 2 + 1, 10);
     const newX = (Math.random() - 0.5) * 300 * multiplier;
     const newY = (Math.random() - 0.5) * 300 * multiplier;
@@ -61,7 +55,7 @@ export default function App() {
     return phrases[Math.min(noCount, phrases.length - 1)]
   }
 
-  // Floating elements (flowers, hearts)
+  
   const floatingElements = [
     { emoji: "🌹", left: "10%", top: "10%", delay: 0 },
     { emoji: "💐", left: "80%", top: "15%", delay: 2 },
@@ -70,7 +64,7 @@ export default function App() {
     { emoji: "💖", left: "50%", top: "5%", delay: 3 },
     { emoji: "🌷", left: "5%", top: "50%", delay: 5 },
     { emoji: "🌻", left: "90%", top: "40%", delay: 2.5 },
-    { emoji: "🥀", left: "30%", top: "30%", delay: 1.5, hidden: !yesPressed }, // Only happy flowers ideally, but rose is classic
+    { emoji: "🥀", left: "30%", top: "30%", delay: 1.5, hidden: !yesPressed },
     { emoji: "🫶", left: "60%", top: "90%", delay: 3.5 },
   ]
 
@@ -162,8 +156,8 @@ export default function App() {
               <motion.button
                 animate={{ x: noBtnPosition.x, y: noBtnPosition.y }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                onMouseEnter={moveNoButton} // Move on hover!
-                onTouchStart={moveNoButton} // Move on touch!
+                onMouseEnter={moveNoButton}
+                onTouchStart={moveNoButton}
                 onClick={handleNoClick}
                 className="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all z-10"
               >

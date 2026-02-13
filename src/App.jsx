@@ -55,7 +55,7 @@ export default function App() {
     return phrases[Math.min(noCount, phrases.length - 1)]
   }
 
-  
+
   const floatingElements = [
     { emoji: "🌹", left: "10%", top: "10%", delay: 0 },
     { emoji: "💐", left: "80%", top: "15%", delay: 2 },
@@ -70,6 +70,11 @@ export default function App() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen h-screen overflow-hidden px-4 relative bg-gradient-to-br from-valentine-white to-valentine-pink">
+
+      {/* Logo */}
+      <div className="absolute top-4 left-4 z-50">
+        <img src="/logo.svg" alt="App Logo" className="w-12 h-12 drop-shadow-md hover:scale-110 transition-transform" />
+      </div>
 
       {/* Background Floating Elements */}
       {floatingElements.map((el, index) => (
